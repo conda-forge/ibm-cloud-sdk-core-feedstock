@@ -1,19 +1,18 @@
 schema_version: 1
 
 context:
-  name: ibm-cloud-sdk-core
   version: "3.28.3"
 
 package:
-  name: ${{ name|lower }}
+  name: ibm-cloud-sdk-core
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name | replace('-', '_') }}-${{ version }}.tar.gz
+  url: https://pypi.org/packages/source/i/ibm-cloud-sdk-core/ibm_cloud_sdk_core-${{ version }}.tar.gz
   sha256: bd1256e56eeafa01153e9f185d25607c68e587911f840d8264d7ff68a0b56d93
 
 build:
-  number: 0
+  number: 1
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv --no-build-isolation --no-deps
 
@@ -34,7 +33,9 @@ tests:
         - ibm_cloud_sdk_core
         - ibm_cloud_sdk_core.authenticators
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   summary: Core library used by SDKs for IBM Cloud Services
